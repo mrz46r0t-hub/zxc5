@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уровень 5: Финал</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135px, #1e293b 0%, #0f172a 100%); color: #f8fafc;
+            display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px;
+        }
+        .container {
+            background-color: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); max-width: 650px; width: 100%;
+        }
+        h1 { color: #38bdf8; text-align: center; margin-top: 0; margin-bottom: 10px; font-size: 28px; }
+        .instruction { font-style: italic; color: #94a3b8; margin-bottom: 30px; text-align: center; line-height: 1.6; font-size: 15px; }
+        .riddle-box {
+            background-color: rgba(15, 23, 42, 0.6); padding: 25px; border-radius: 12px; border-left: 4px solid #eab308;
+            margin-bottom: 30px; line-height: 1.7; font-size: 16px; color: #e2e8f0;
+        }
+        .input-group { display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px; }
+        input[type="text"] {
+            padding: 14px; background-color: rgba(15, 23, 42, 0.8); border: 2px solid #334155; border-radius: 8px;
+            font-size: 16px; color: #fff; outline: none; text-align: center; transition: all 0.3s ease;
+        }
+        input[type="text"]:focus { border-color: #38bdf8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.4); }
+        button { padding: 14px; background-color: #38bdf8; color: #0f172a; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
+        button:hover { background-color: #0ea5e9; transform: translateY(-1px); }
+        .error-message { display: none; color: #f87171; margin-top: 15px; text-align: center; font-weight: bold; font-size: 14px; }
+        .puzzle-section { display: none; margin-top: 35px; padding: 30px 20px; background-color: rgba(15, 23, 42, 0.4); border-radius: 12px; border: 2px dashed #38bdf8; }
+        .puzzle-inputs { display: flex; flex-direction: column; gap: 12px; max-width: 300px; margin: 20px auto; }
+        .puzzle-inputs input { text-transform: uppercase; }
+        .final-box { display: none; margin-top: 25px; padding: 35px 25px; background: linear-gradient(135px, #22c55e 0%, #16a34a 100%); color: white; border-radius: 12px; text-align: center; box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3); }
+        .prize-location { font-size: 22px; font-weight: bold; background-color: rgba(0, 0, 0, 0.2); padding: 20px; border-radius: 8px; border: 2px dashed #fff; margin: 25px 0; color: #fef08a; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1 id="mainTitle">Уровень 5: Финальная головоломка</h1>
+    <p class="instruction">Вы добрались до последнего испытания. Откройте пятый фрагмент и соберите весь шифр.</p>
+    <div class="riddle-box" id="riddleBox">
+        <strong>Загадка:</strong> В закрытой комнате находятся три лампы накаливания. В коридоре — три выключателя. Вы можете переключать их как угодно, но зайти в комнату можно один раз. 
+        какое физическое свойство (помимо излучения света) поможет точно определить, какая лампа связана с каким выключателем?
+        <br><br><span style="color: #eab308; font-size: 14px;">(Введите ответ одним словом в начальной форме, например: холод, звук...)</span>
+    </div>
+    <div class="input-group" id="riddleAuth">
+        <input type="text" id="riddleInput" placeholder="Ваш ответ">
+        <button onclick="checkRiddle()">Проверить ответ</button>
+    </div>
+    <div id="errorMessage" class="error-message">Неверно. Что происходит с лампой, если держать её включенной несколько минут?</div>
+    <div id="puzzleSection" class="puzzle-section">
+        <h3 style="text-align: center; margin-top: 0; color: #4ade80;">🎉 Пятый фрагмент открыт!</h3>
+        <p style="text-align: center; font-size: 16px;">Ваш последний фрагмент: <strong style="font-size: 22px; color: #f43f5e; background: rgba(0,0,0,0.2); padding: 2px 10px; border-radius: 4px;">ИСКАТЬ</strong></p>
+        <hr style="border: 0; border-top: 1px solid #334155; margin: 25px 0;">
+        <p style="text-align: center; font-weight: bold; color: #e2e8f0;">Введите все 5 фрагментов, собранных за игру, в правильном логическом порядке:</p>
+        <div class="puzzle-inputs">
+            <input type="text" id="frag1" placeholder="1-е слово">
+            <input type="text" id="frag2" placeholder="2-е слово">
+            <input type="text" id="frag3" placeholder="3-е слово">
+            <input type="text" id="frag4" placeholder="4-е слово">
+            <input type="text" id="frag5" placeholder="5-е слово">
+        </div>
+        <div style="text-align: center;">
+            <button onclick="checkFinalPuzzle()" style="background-color: #a855f7; color: white; width: 100%; max-width: 300px;">Узнать тайну приза</button>
+        </div>
+        <div id="finalErrorMessage" class="error-message">Слова собраны неверно! Правильный порядок построения фразы: Действие + Направление + Место поиска.</div>
+    </div>
+    <div id="finalBox" class="final-box">
+        <h2>🏆 КВЕСТ УСПЕШНО ПРОЙДЕН! 🏆</h2>
+        <p style="font-size: 16px; opacity: 0.9;">Вы решили все задачи и проявили отличную логику!</p>
+        <div class="prize-location">🎁 МЕСТОНАХОЖДЕНИЕ ПРИЗА:<br>ИСКАТЬ НА КУХНЕ ПОД ПРИНТЕРОМ!</div>
+    </div>
+</div>
+<script>
+    function checkRiddle() {
+        const userAnswer = document.getElementById('riddleInput').value.trim().toLowerCase();
+        const puzzleSection = document.getElementById('puzzleSection');
+        const errorMessage = document.getElementById('errorMessage');
+        if (userAnswer === 'тепло') {
+            puzzleSection.style.display = 'block'; errorMessage.style.display = 'none';
+            document.getElementById('riddleAuth').style.display = 'none'; document.getElementById('riddleBox').style.display = 'none';
+        } else { errorMessage.style.display = 'block'; puzzleSection.style.display = 'none'; }
+    }
+    function checkFinalPuzzle() {
+        const f1 = document.getElementById('frag1').value.trim().toLowerCase();
+        const f2 = document.getElementById('frag2').value.trim().toLowerCase();
+        const f3 = document.getElementById('frag3').value.trim().toLowerCase();
+        const f4 = document.getElementById('frag4').value.trim().toLowerCase();
+        const f5 = document.getElementById('frag5').value.trim().toLowerCase();
+        const finalBox = document.getElementById('finalBox');
+        const finalErrorMessage = document.getElementById('finalErrorMessage');
+        if (f1 === 'искать' && f2 === 'на' && f3 === 'кухне' && f4 === 'под' && f5 === 'принтером') {
+            finalBox.style.display = 'block'; finalErrorMessage.style.display = 'none';
+            document.getElementById('puzzleSection').style.display = 'none';
+            document.querySelector('.instruction').style.display = 'none'; document.getElementById('mainTitle').style.display = 'none';
+        } else { finalErrorMessage.style.display = 'block'; finalBox.style.display = 'none'; }
+    }
+</script>
+</body>
+</html>
